@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clipclip</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <aside class="rail">
+      <button class="brand" aria-label="Clipclip">C</button>
+      <button class="rail-button active" title="Editor">◫</button>
+      <button class="rail-button" title="Media">▦</button>
+      <button class="rail-button" title="Exports">⇩</button>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div class="window-title">Clipclip</div>
+        <div class="project-name">Untitled project</div>
+        <button id="export" class="export-button">Export</button>
+      </header>
+
+      <div class="editor">
+        <div class="preview-pane">
+          <div id="dropzone" class="dropzone">
+            <input id="file" type="file" accept="video/*" hidden>
+            <div class="drop-icon">＋</div>
+            <h2>Drop a video here</h2>
+            <p>or choose a file from your computer</p>
+            <button id="choose" class="choose-button">Choose video</button>
+          </div>
+          <video id="video" controls hidden></video>
+        </div>
+
+        <aside class="inspector">
+          <div class="tabs"><button class="tab active">Clip</button><button class="tab">Audio</button></div>
+          <label>Start <span id="startValue">0:00.0</span></label>
+          <input id="start" type="range" min="0" max="0" value="0" step="0.1">
+          <label>End <span id="endValue">0:00.0</span></label>
+          <input id="end" type="range" min="0" max="0" value="0" step="0.1">
+          <label>Format</label>
+          <select id="format"><option>MP4</option><option>WebM</option></select>
+        </aside>
+      </div>
+
+      <footer class="timeline">
+        <div class="timeline-toolbar">
+          <span id="timecode">0:00.0 / 0:00.0</span>
+          <button id="play">▶</button>
+        </div>
+        <div class="tracks">
+          <div class="track-label">Video</div>
+          <div id="track" class="track"><div id="selection" class="selection"></div></div>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
